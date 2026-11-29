@@ -12,7 +12,7 @@ from sklearn.metrics import accuracy_score
 
 
 def wczytaj_dane_sesji(sciezka: str | Path) -> pd.DataFrame:
-    """Wczytuje ustandaryzowany zbiór danych o mikrostrukturze sesji."""
+    """Wczytuje pełny ustandaryzowany zbiór 266 sesji."""
     df = pd.read_csv(sciezka)
     df = df.dropna(subset=["zwrot_zamkniecie_ny_pct", "otwarcie_ny_vs_utc_pct"]).copy()
     return df
@@ -91,7 +91,7 @@ def uruchom_walidacje_walk_forward(df: pd.DataFrame, n_splits: int = 5) -> pd.Da
 
 def main() -> None:
     katalog_bazowy = Path(__file__).resolve().parent.parent
-    sciezka_danych = katalog_bazowy / "dane" / "probka_mikrostruktura_sesji.csv"
+    sciezka_danych = katalog_bazowy / "dane" / "baza_sesji_pelna_266.csv"
 
     df = wczytaj_dane_sesji(sciezka_danych)
     print(f"Wczytano {len(df)} poprawnych sesji.\n")
